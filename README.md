@@ -1,6 +1,6 @@
 # AI 製作影片｜行銷三刀流講義
 
-2026 年 12 月版的網頁簡報講義，共 98 頁。
+2026 年 12 月版的網頁簡報講義，共 99 頁。
 
 開啟講義：https://smartsirvincent.github.io/santoryu-ai-video/
 

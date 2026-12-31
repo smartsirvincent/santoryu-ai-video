@@ -18,3 +18,12 @@
 - 換頁方式跟上面那份一樣。
 - 整份講義只有 `blender-threejs/index.html` 一個檔，圖和影片片段都包在裡面，下載後沒有網路也能開。壓縮檔在 `blender-threejs/download/`，也可以從[教材頁](https://marketingsantoryu.com/courses/blender-threejs-video-deck/)下載。
 - 成品頁的影片片段截自 YouTube 原片，沒有聲音。出處、截取時間與授權列在講義最後一頁；權利人要我們拿掉，請從行銷三刀流網站的聯絡頁告訴我們。
+
+## 教學簡報：用 Antigravity 做 3D 夜市套圈圈
+
+18 頁網頁簡報，記下用七句中文指令做出一個 3D 網頁遊戲的過程，指令可以直接複製。
+
+- 開啟簡報：https://smartsirvincent.github.io/santoryu-ai-video/antigravity-ring-toss/
+- 直接玩《圈住這一味》：https://smartsirvincent.github.io/santoryu-ai-video/antigravity-ring-toss/game/
+- 可編輯的 PPTX、離線網頁版、遊戲原始檔和指令文字檔在 `antigravity-ring-toss/download/`，也可以從[教材頁](https://marketingsantoryu.com/courses/antigravity-ring-toss-deck/)下載。
+- 遊戲的程式、模型和音效由 Google Antigravity 依指令產生。遊戲用到 three.js（MIT 授權），原始檔裡附的三個 three.js skill 來自 CloudAI-X/threejs-skills（MIT 授權，條文附在原始檔裡）。

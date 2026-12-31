@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <title>圈住這一味 — 台灣夜市 3D 套圈圈</title>
+    <script type="module" crossorigin src="./assets/index-DFBAkcd8.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Druu9mEK.css">
+  </head>
+  <body>
+    <canvas id="game-canvas" aria-label="圈住這一味 3D 夜市套圈圈遊戲畫面"></canvas>
+
+    <!-- 浮動得分文字層 -->
+    <div id="floating-layer" aria-hidden="true"></div>
+
+    <!-- 頂部 HUD（遊戲中顯示） -->
+    <header id="hud" class="hud hidden">
+      <div class="hud-group">
+        <div class="hud-pill score-pill">
+          <span class="pill-label">分數</span>
+          <strong id="hud-score">0</strong>
+        </div>
+        <div id="hud-combo" class="hud-pill combo-pill hidden">
+          <span id="hud-combo-text">連擊 ×1.2</span>
+        </div>
+      </div>
+
+      <div class="hud-group">
+        <div class="hud-pill rings-pill">
+          <span class="pill-label">剩餘圈數</span>
+          <strong id="hud-rings">15</strong>
+        </div>
+        <div id="hud-timer-pill" class="hud-pill timer-pill">
+          <span class="pill-label">時間</span>
+          <strong id="hud-timer">02:00</strong>
+        </div>
+        <button id="btn-mute" class="icon-btn" type="button" aria-label="切換音效" title="切換音效">
+          🔊
+        </button>
+      </div>
+    </header>
+
+    <!-- 蓄力力道條（拖曳時動態浮現） -->
+    <div id="power-meter" class="power-meter hidden" aria-hidden="true">
+      <div class="power-label" id="power-label">力道：前排</div>
+      <div class="power-track">
+        <div class="power-fill" id="power-fill"></div>
+      </div>
+    </div>
+
+    <!-- 首次投擲引導提示 -->
+    <div id="drag-hint" class="drag-hint hidden">
+      按住畫面往下拉蓄力，左右微調方向，放開拋出圈圈！
+    </div>
+
+    <!-- 開始標題頁覆蓋層 -->
+    <section id="overlay-start" class="overlay">
+      <div class="card start-card">
+        <div class="lantern-badge">🏮 台灣夜市限定攤位 🏮</div>
+        <h1 class="game-title">圈住這一味</h1>
+        <p class="game-subtitle">拖曳拉弓拋出塑膠套圈，把台灣夜市美味小物通通套回家！</p>
+
+        <div class="rules-strip">
+          <span>🎯 每局 15 圈 / 120 秒</span>
+          <span>🔥 連中最高 ×2.0</span>
+          <span>✨ 清排獎勵 +300</span>
+        </div>
+
+        <div id="load-box" class="load-box">
+          <div class="load-text">正在擺設夜市攤位模型… <span id="load-pct">0%</span></div>
+          <div class="load-bar"><div id="load-bar-fill" class="load-bar-fill"></div></div>
+        </div>
+
+        <div id="start-actions" class="start-actions hidden">
+          <button id="btn-start" class="primary-btn" type="button">開始套圈</button>
+          <div class="start-meta">
+            <span id="start-best">最高紀錄：0 分</span>
+            <button id="btn-mute-start" class="ghost-btn" type="button">🔊 音效：開</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 結算成績頁覆蓋層 -->
+    <section id="overlay-result" class="overlay hidden">
+      <div class="card result-card">
+        <div class="result-header">
+          <span class="rank-badge" id="result-rank">夜市新手</span>
+          <span id="result-new-record" class="record-badge hidden">NEW RECORD!</span>
+        </div>
+        <h2 class="result-title">本局結算</h2>
+
+        <div class="result-score-box">
+          <div class="result-score-value" id="result-score">0</div>
+          <div class="result-score-unit">總分</div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-item">
+            <span class="stat-k">歷史最高</span>
+            <strong class="stat-v" id="result-high">0</strong>
+          </div>
+          <div class="stat-item">
+            <span class="stat-k">命中 / 投擲</span>
+            <strong class="stat-v" id="result-hits">0 / 0</strong>
+          </div>
+          <div class="stat-item">
+            <span class="stat-k">最高連擊</span>
+            <strong class="stat-v" id="result-combo">0</strong>
+          </div>
+        </div>
+
+        <div class="collected-section">
+          <div class="collected-title">本局套中戰利品</div>
+          <ul id="result-collected" class="collected-list"></ul>
+        </div>
+
+        <button id="btn-replay" class="primary-btn" type="button">再玩一局</button>
+      </div>
+    </section>
+
+  </body>
+</html>
